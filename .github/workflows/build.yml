@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip jni.zip
+      - run: $ANDROID_NDK_LATEST_HOME/ndk-build NDK_PROJECT_PATH=.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libs
+          path: libs/
